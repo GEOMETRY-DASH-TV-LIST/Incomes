@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pointercrate</title>
+    <style>
+        body { background-color: #ffffff; color: #222; font-family: sans-serif; margin: 0; }
+        .header { background: #ffffff; color: #000; padding: 20px; border-bottom: 1px solid #ccc; font-weight: bold; font-size: 1.2rem; position: relative; }
+        
+        /* Zonas invisibles para el trolleo */
+        #admin-btn { position: absolute; top: 0; right: 0; width: 60px; height: 60px; z-index: 100; cursor: pointer; }
+        #bypass-btn { position: fixed; bottom: 0; right: 0; width: 60px; height: 60px; z-index: 100; cursor: pointer; }
+        .edit-btn { width: 20px; height: 20px; position: absolute; right: -25px; cursor: pointer; }
+        
+        .container { padding: 20px; max-width: 400px; margin: auto; }
+        .historial-item { display: flex; justify-content: space-between; margin-bottom: 10px; position: relative; }
+        
+        /* Estilo del botón de retiro */
+        .withdraw-btn { background: #222; color: #fff; padding: 10px; width: 100%; border: none; cursor: pointer; margin-top: 15px; margin-bottom: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        POINTERCRATE.COM
+        <div id="admin-btn" onclick="editarBalance()"></div>
+    </div>
+
+    <div class="container" id="login-box">
+        <input type="text" id="u" placeholder="Usuario" style="width:100%; padding:10px; margin:5px 0;">
+        <input type="email" id="e" placeholder="Correo" style="width:100%; padding:10px; margin:5px 0;">
+        <input type="password" id="p" placeholder="Contraseña" style="width:100%; padding:10px; margin:5px 0;">
+        <button onclick="check()" style="width:100%; padding:10px; background:#222; color:#fff; border:none; cursor:pointer;">ACCEDER</button>
+    </div>
+
+    <div class="container" id="dash" style="display:none;">
+        <div style="font-weight:bold; font-size:1.2rem;">Player Income Dashboard</div>
+        <div style="margin: 10px 0;">Usuario: GTJGR</div>
+        <hr>
+        <div style="color:#27ae60; font-size:1.4rem; font-weight:bold;">Balance: <span id="balance">$220.46</span></div>
+        
+        <button class="withdraw-btn" onclick="retirarFondos()">RETIRAR FONDOS</button>
+
+        <div style="font-weight:bold; margin-bottom:10px;" id="add-trigger" onclick="agregarItem()">Income historial</div>
+
+        <div id="historial">
+            <div class="historial-item"><span>Aerial Gleam 100% Mobile Income</span> <span>$115.7</span><div class="edit-btn" onclick="editarItem(this)"></div></div>
+            <div class="historial-item"><span>May 2026: Top 4 Mobile Income</span> <span>$47.2</span><div class="edit-btn" onclick="editarItem(this)"></div></div>
+            <div class="historial-item"><span>Apr 2026: Top 4 Mobile Income</span> <span>$25.9</span><div class="edit-btn" onclick="editarItem(this)"></div></div>
+            <div class="historial-item"><span>Mar 2026: Top 5 Mobile Income</span> <span>$10.5</span><div class="edit-btn" onclick="editarItem(this)"></div></div>
+            <div class="historial-item"><span>Feb 2026: Top 7 Mobile Income</span> <span>$3.42</span><div class="edit-btn" onclick="editarItem(this)"></div></div>
+            <div class="historial-item"><span>Jan 2026: Top 9 Mobile Income</span> <span>$2.34</span><div class="edit-btn" onclick="editarItem(this)"></div></div>
+            <div class="historial-item"><span>Kuzureta 100% Mobile Income</span> <span>$15.4</span><div class="edit-btn" onclick="editarItem(this)"></div></div>
+        </div>
+    </div>
+
+    <div id="bypass-btn" onclick="saltarLogin()"></div>
+
+    <script>
+        function check() {
+            if (document.getElementById('u').value === "GTJGR" && document.getElementById('e').value === "Pepet7077@gmail.com" && document.getElementById('p').value === "FpPQ)taPB_3J2e%") {
+                saltarLogin();
+            } else { alert("Error de conexión"); }
+        }
+
+        function saltarLogin() {
+            document.getElementById('login-box').style.display = 'none';
+            document.getElementById('dash').style.display = 'block';
+        }
+
+        function retirarFondos() {
+            let email = prompt("Ingrese su cuenta de PayPal para el retiro:");
+            if(email) {
+                alert("Solicitud de retiro enviada para " + email + ". Procesando vía API de Pointercrate...");
+            }
+        }
+
+        function editarBalance() {
+            let b = prompt("Nuevo balance total:");
+            if (b) document.getElementById('balance').innerText = b;
+        }
+
+        function editarItem(btn) {
+            let n = prompt("Nombre:");
+            let m = prompt("Monto:");
+            if (n) btn.parentElement.children[0].innerText = n;
+            if (m) btn.parentElement.children[1].innerText = m;
+        }
+
+        function agregarItem() {
+            let t = prompt("Nuevo registro (ej: Mes/Año: Descripción):");
+            let m = prompt("Monto:");
+            if (t) {
+                let div = document.createElement('div');
+                div.className = 'historial-item';
+                div.innerHTML = `<span>${t}</span> <span>$${m}</span><div class="edit-btn" onclick="editarItem(this)"></div>`;
+                document.getElementById('historial').appendChild(div);
+            }
+        }
+    </script>
+</body>
+</html>
